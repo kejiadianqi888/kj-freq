@@ -319,3 +319,45 @@ p{margin:0 0 14px}
   .cs{bottom:70px;right:12px}
   .cs-item{width:50px;height:50px}
 }
+/* perf: hero-img */
+/* 窄屏头部防溢出 */
+@media (max-width:1500px){
+  .head-phone{display:none}
+  .nav>li>a{padding:26px 9px;font-size:14.5px}
+  .header .wrap{gap:8px}
+  .head-cta{flex-shrink:0}
+}
+/* 首屏轮播图 */
+.hero .slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* 场景卡背景图 */
+.app-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.app-card::after{z-index:1}
+/* 页面头部横幅：桌面 / 移动分图 */
+.page-hero[data-b="banner-1.webp"]{background-image:url("../img/banners/banner-1.webp")}
+.page-hero[data-b="banner-2.webp"]{background-image:url("../img/banners/banner-2.webp")}
+.page-hero[data-b="banner-3.webp"]{background-image:url("../img/banners/banner-3.webp")}
+.page-hero[data-b="banner-4.webp"]{background-image:url("../img/banners/banner-4.webp")}
+.page-hero[data-b="banner-5.webp"]{background-image:url("../img/banners/banner-5.webp")}
+.page-hero[data-b="banner-6.webp"]{background-image:url("../img/banners/banner-6.webp")}
+@media (max-width:720px){
+  .page-hero[data-b="banner-1.webp"]{background-image:url("../img/banners/banner-1-m.webp")}
+  .page-hero[data-b="banner-2.webp"]{background-image:url("../img/banners/banner-2-m.webp")}
+  .page-hero[data-b="banner-3.webp"]{background-image:url("../img/banners/banner-3-m.webp")}
+  .page-hero[data-b="banner-4.webp"]{background-image:url("../img/banners/banner-4-m.webp")}
+  .page-hero[data-b="banner-5.webp"]{background-image:url("../img/banners/banner-5-m.webp")}
+  .page-hero[data-b="banner-6.webp"]{background-image:url("../img/banners/banner-6-m.webp")}
+  .p-media{aspect-ratio:4/3;padding:6px}
+  .brand img{height:34px}
+  .brand .bt span{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .brand .bt b{font-size:17px}
+  .hero::after{background:linear-gradient(180deg,rgba(6,26,50,.94),rgba(8,42,80,.86))}
+  .hero{padding:0}
+  .prose h2{font-size:21px;margin:30px 0 12px}
+  .prose table{font-size:13px}
+  .side-card,.side-cta,.form-band{border-radius:14px}
+  .sec-head p,.prose li{font-size:14.5px}
+  .drawer .g-list a{padding:11px 0}
+  .cs-item{width:46px;height:46px}
+  .page-hero{padding:66px 0 48px}
+  .page-hero p{font-size:14.5px}
+}
