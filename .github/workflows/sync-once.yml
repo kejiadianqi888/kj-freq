@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: download package
         run: |
-          curl -fsSL -o pkg.zip 'https://aka.doubaocdn.com/s/TCIMRMciA4'
+          curl -fsSL --retry 5 --retry-delay 5 --max-time 300 -o pkg.zip 'https://aka.doubaocdn.com/s/HkcK2Szk3C'
           unzip -oq pkg.zip -d site
           rsync -a --exclude '.git' --exclude '.github' site/ ./
           rm -rf site pkg.zip
@@ -27,7 +27,7 @@ jobs:
           git config user.name 'kfreq-bot'
           git config user.email 'bot@kjpwr.com'
           git add -A
-          git commit -m 'site: perf + mobile build' || echo 'nothing to commit'
+          git commit -m 'site: perf+mobile v2 (content-visibility)' || echo 'nothing to commit'
           git push
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
