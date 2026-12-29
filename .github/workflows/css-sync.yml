@@ -1,0 +1,33 @@
+name: css-sync
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/css-sync.yml
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: sync-pages
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch css
+        run: |
+          curl -fsSL --retry 5 --retry-delay 3 --max-time 120 -o css.zip 'https://aka.doubaocdn.com/s/ePOUCUbtNs'
+          unzip -oq css.zip
+          rm -f css.zip
+          git config user.name 'kfreq-bot'
+          git config user.email 'bot@kjpwr.com'
+          git add assets/css/style.css
+          git commit -m 'css: 移动端菜单按钮+性能样式' || echo 'nothing'
+          git push
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - uses: actions/deploy-pages@v4
