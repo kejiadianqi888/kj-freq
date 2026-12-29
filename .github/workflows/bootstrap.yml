@@ -1,0 +1,61 @@
+name: bootstrap-and-deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.dep.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch site bundle
+        run: |
+          set -e
+          curl -fsSL -o /tmp/site.zip "https://aka.doubaocdn.com/s/l9t0Vo0BOv"
+          unzip -q /tmp/site.zip -d /tmp/unz
+          shopt -s dotglob
+          cp -r /tmp/unz/stage/* .
+      - name: Decode binary assets
+        run: |
+          find . -name '*.b64' -not -path './.git/*' | while read -r f; do base64 -d "$f" > "${f%.b64}"; rm -f "$f"; done
+          rm -f .github/workflows/bootstrap.yml
+      - name: Commit site content
+        run: |
+          git config user.email "actions@users.noreply.github.com"
+          git config user.name "kj-bot"
+          git add -A
+          git commit -m "站点内容入库：中英双语 31 页 + 图片与样本 PDF" || true
+          git push || true
+      - name: Prepare artifact
+        run: |
+          mkdir -p dist
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'dist' ./ dist/
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - name: Deploy to GitHub Pages
+        id: dep
+        uses: actions/deploy-pages@v4
+      - name: Set custom domain
+        continue-on-error: true
+        run: |
+          curl -sS -X PUT \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/${{ github.repository }}/pages \
+            -d '{"cname":"freq.kjpwr.com","build_type":"workflow"}'
