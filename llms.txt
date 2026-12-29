@@ -1,0 +1,107 @@
+# 山东科嘉电气有限公司 / KJ Electric — 变频变压电源
+
+## 站点
+- 站点：https://freq.kjpwr.com
+- 语言：中文（/）与英文（/en/）
+- 定位：50Hz 转 60Hz、60Hz 转 50Hz、50/60Hz 双频、400Hz 中频航空、100–2000Hz 宽频、稳频稳压 CVCF 电源
+- 容量：1–500kVA；频率 45–2000Hz；电压 0–520V 可调
+- 场景：外贸出口设备测试、进口设备国内供电、航空地面保障、船舶岸电、中频感应加热、实验室与认证测试
+- 联系：158-2009-0586 / 15820090586@163.com / 济南市章丘区世纪大道1617号
+
+## 产品线（24 个机型页）
+- https://freq.kjpwr.com/products/380v-50hz-to-440v-60hz.html ：380V/50Hz 转 440V/60Hz 变频电源（10–500kVA）
+- https://freq.kjpwr.com/products/380v-50hz-to-480v-60hz.html ：380V/50Hz 转 480V/60Hz 变频电源（10–500kVA）
+- https://freq.kjpwr.com/products/220v-50hz-to-110v-60hz.html ：220V/50Hz 转 110V/60Hz 变频电源（1–30kVA）
+- https://freq.kjpwr.com/products/220v-50hz-to-220v-60hz.html ：220V/50Hz 转 220V/60Hz 变频电源（1–60kVA）
+- https://freq.kjpwr.com/products/380v-50hz-to-380v-60hz.html ：380V/50Hz 转 380V/60Hz 变频电源（10–300kVA）
+- https://freq.kjpwr.com/products/480v-60hz-to-380v-50hz.html ：480V/60Hz 转 380V/50Hz 变频电源（10–500kVA）
+- https://freq.kjpwr.com/products/440v-60hz-to-380v-50hz.html ：440V/60Hz 转 380V/50Hz 变频电源（10–400kVA）
+- https://freq.kjpwr.com/products/220v-60hz-to-220v-50hz.html ：220V/60Hz 转 220V/50Hz 变频电源（1–30kVA）
+- https://freq.kjpwr.com/products/208v-60hz-to-220v-50hz.html ：208V/60Hz 转 220V/50Hz 变频电源（10–200kVA）
+- https://freq.kjpwr.com/products/600v-60hz-to-380v-50hz.html ：600V/60Hz 转 380V/50Hz 变频电源（30–500kVA）
+- https://freq.kjpwr.com/products/380v-50-60hz-dual.html ：380V 50/60Hz 双频可切换电源（10–300kVA）
+- https://freq.kjpwr.com/products/220v-50-60hz-dual.html ：220V 50/60Hz 双频可切换电源（110/220V）（1–30kVA）
+- https://freq.kjpwr.com/products/400hz-115v.html ：115V/400Hz 单相中频航空电源（1–30kVA）
+- https://freq.kjpwr.com/products/400hz-200v-3phase.html ：200V/400Hz 三相中频航空电源（10–100kVA）
+- https://freq.kjpwr.com/products/100hz-power-supply.html ：100Hz 低频变频电源（5–200kVA）
+- https://freq.kjpwr.com/products/200hz-power-supply.html ：200Hz 中频变频电源（5–200kVA）
+- https://freq.kjpwr.com/products/300hz-power-supply.html ：300Hz 中频变频电源（5–150kVA）
+- https://freq.kjpwr.com/products/500hz-power-supply.html ：500Hz 中频感应加热电源（10–500kW）
+- https://freq.kjpwr.com/products/1000hz-power-supply.html ：1000Hz 高频变频电源（5–300kVA）
+- https://freq.kjpwr.com/products/1500hz-power-supply.html ：1500Hz 中高频变频电源（5–200kVA）
+- https://freq.kjpwr.com/products/2000hz-power-supply.html ：2000Hz 高频变频电源（5–150kVA）
+- https://freq.kjpwr.com/products/25hz-railway.html ：25Hz 铁路信号电源（1–20kVA）
+- https://freq.kjpwr.com/products/16-7hz-railway.html ：16.7Hz 铁路牵引电源（50–500kVA）
+- https://freq.kjpwr.com/products/cvcf-380v.html ：380V 稳频稳压电源（CVCF）（10–300kVA）
+
+## 技术文章（74 篇 + 英文 6 篇）
+- https://freq.kjpwr.com/news/zex-port-60hz-selection.html ：50Hz转60Hz变频电源怎么选？出口设备的频率匹配全流程
+- https://freq.kjpwr.com/news/us-480v-60hz-scheme.html ：国产380V/50Hz设备出口美国：60Hz与480V供电方案怎么落地
+- https://freq.kjpwr.com/news/brazil-60hz-power.html ：出口巴西的电源难题：127V/220V 60Hz怎么配变频电源
+- https://freq.kjpwr.com/news/mid-east-440v-60hz.html ：出口中东项目：380V转440V 60Hz变频电源配置清单
+- https://freq.kjpwr.com/news/philippines-vietnam-60hz.html ：出口菲律宾、越南等60Hz国家：小功率单相变频电源怎么配
+- https://freq.kjpwr.com/news/motor-50hz-on-60hz.html ：50Hz电机接到60Hz电网会怎样？转速、电流与温升的实测逻辑
+- https://freq.kjpwr.com/news/aging-dual-frequency.html ：出口设备老化测试：50/60Hz双频切换电源的三种实现方式
+- https://freq.kjpwr.com/news/genset-vs-converter.html ：为什么出口工厂越来越多用变频电源替代发电机组做60Hz供电
+- https://freq.kjpwr.com/news/power-calculation-50to60.html ：50Hz转60Hz电源功率怎么算？按额定电流还是启动电流选
+- https://freq.kjpwr.com/news/export-frequency-test.html ：出口前频率适应性验证：测试项目、判定标准与记录表
+- https://freq.kjpwr.com/news/north-america-harmonics-grounding.html ：出口北美设备的供电细节：谐波、浪涌与接地要求
+- https://freq.kjpwr.com/news/container-type-converter.html ：集装箱式50Hz转60Hz电源：海外项目现场的落地做法
+- https://freq.kjpwr.com/news/demo-hall-dual.html ：出口设备演示厅：一台50/60Hz一键切换电源怎么选
+- https://freq.kjpwr.com/news/three-indicators-50to60.html ：50Hz转60Hz电源的三个关键指标：稳压精度、波形失真、负载突变
+- https://freq.kjpwr.com/news/us-480v-import.html ：60Hz转50Hz变频电源：进口设备在国内电网的适配方案
+- https://freq.kjpwr.com/news/480v-import-combo.html ：美国480V/60Hz设备进口到国内：降压降频一体电源怎么做
+- https://freq.kjpwr.com/news/japan-dual-frequency.html ：日本设备50Hz/60Hz双制式：一台电源如何覆盖关东关西
+- https://freq.kjpwr.com/news/import-line-commissioning.html ：进口产线调试：60Hz转50Hz电源与变压器、UPS怎么配合
+- https://freq.kjpwr.com/news/servo-spindle-frequency-deviation.html ：60Hz精密设备在国内使用：频率偏差对伺服与主轴的影响
+- https://freq.kjpwr.com/news/60hz-on-50hz-faults.html ：60Hz设备直接接50Hz电网会出什么问题？五类典型故障
+- https://freq.kjpwr.com/news/import-acceptance-test.html ：进口设备验收：60Hz转50Hz电源的测试清单与判定
+- https://freq.kjpwr.com/news/capacity-matching-60to50.html ：60Hz转50Hz电源的容量匹配：为什么不能只看设备功率
+- https://freq.kjpwr.com/news/what-is-400hz.html ：400Hz中频电源是什么？航空地面供电的原理与参数一次讲清
+- https://freq.kjpwr.com/news/ground-power-selection.html ：飞机地面电源怎么选：28V直流、115V交流400Hz与地面电源车
+- https://freq.kjpwr.com/news/static-vs-rotary-400hz.html ：400Hz静止变流器与旋转变流机组对比：机务选型的六个维度
+- https://freq.kjpwr.com/news/aviation-test-400hz.html ：航空部件测试用400Hz电源：电压畸变与瞬态响应的门槛
+- https://freq.kjpwr.com/news/marine-400hz.html ：舰船400Hz供电：防盐雾、防霉、抗振的设计要点
+- https://freq.kjpwr.com/news/airport-harmonics.html ：400Hz电源的谐波治理：机场配电改造要注意什么
+- https://freq.kjpwr.com/news/400hz-faults.html ：400Hz中频电源常见故障与排查：过流、过温、输出畸变
+- https://freq.kjpwr.com/news/wideband-frequency-map.html ：100–2000Hz宽频电源：一张图看懂频段与应用对应关系
+- https://freq.kjpwr.com/news/200hz-300hz-special.html ：200Hz/300Hz特种频率电源：电磁设备与试验台供电要点
+- https://freq.kjpwr.com/news/500hz-induction.html ：500Hz中频电源在感应加热中的应用与选型
+- https://freq.kjpwr.com/news/1000hz-loads.html ：1000Hz电源：高速主轴、超声换能器与试验台的供电差异
+- https://freq.kjpwr.com/news/1500-2000hz-design.html ：1500Hz/2000Hz高频段电源：器件、拓扑与散热难点
+- https://freq.kjpwr.com/news/vvvf-vs-cvcf.html ：变频调压调频电源（VVVF）与定频定压电源（CVCF）到底有什么区别
+- https://freq.kjpwr.com/news/25hz-railway-signal.html ：25Hz铁路信号电源：低频供电的特殊性与实现方式
+- https://freq.kjpwr.com/news/16-7hz-traction.html ：16.7Hz铁路牵引供电：欧洲标准与国内应用场景
+- https://freq.kjpwr.com/news/medium-frequency-melting.html ：中频感应熔炼电源：频率选择怎么和炉料、炉衬匹配
+- https://freq.kjpwr.com/news/shaker-amplifier.html ：电磁振动台用功放与中频电源的配合：指标怎么读
+- https://freq.kjpwr.com/news/custom-frequency-6steps.html ：非标频率定制电源：从需求表到样机的六步流程
+- https://freq.kjpwr.com/news/why-not-vfd-special.html ：为什么特种频率电源不能直接拿变频器改？三个硬约束
+- https://freq.kjpwr.com/news/export-power-three-ways.html ：外贸出口设备供电：发电机组、变频电源、改造设备三条路怎么选
+- https://freq.kjpwr.com/news/aging-room-design.html ：出口设备老化房供电设计：多工位50/60Hz混合供电
+- https://freq.kjpwr.com/news/marine-shore-power-selection.html ：船用岸电：50Hz/60Hz岸电变频电源选型与码头落地
+- https://freq.kjpwr.com/news/port-shore-power-upgrade.html ：港口岸电改造：为什么变频电源是50/60Hz兼容的关键
+- https://freq.kjpwr.com/news/lab-programmable-supply.html ：实验室可编程变频电源：程控、录波与远程监控怎么配
+- https://freq.kjpwr.com/news/overseas-epc-support.html ：海外EPC项目电源配套：随设备出海的小型变频电源怎么定
+- https://freq.kjpwr.com/news/oilfield-mining-offgrid.html ：油田、矿山海外项目：60Hz柴油发电与变频电源的配合
+- https://freq.kjpwr.com/news/vfd-vs-vfp.html ：变频电源和变频器（VFD）的区别：别把调速器当电源用
+- https://freq.kjpwr.com/news/ac-dc-ac-spwm.html ：变频电源工作原理：AC-DC-AC双变换与SPWM调制
+- https://freq.kjpwr.com/news/sine-wave-filter.html ：变频电源为什么必须输出纯正弦波？滤波设计与死区补偿
+- https://freq.kjpwr.com/news/isolation-transformer.html ：变频电源要不要加隔离变压器？出口设备的三个理由
+- https://freq.kjpwr.com/news/thd-measure.html ：变频电源谐波（THD）怎么测、怎么降
+- https://freq.kjpwr.com/news/efficiency-cooling.html ：变频电源效率与散热：95%效率下热量去哪了
+- https://freq.kjpwr.com/news/overload-150.html ：变频电源过载能力：150%/60s到底意味着什么
+- https://freq.kjpwr.com/news/phase-loss-protection.html ：变频电源三相不平衡与缺相保护：怎么设、怎么验
+- https://freq.kjpwr.com/news/parallel-redundancy.html ：大功率出口项目：变频电源并机与冗余方案
+- https://freq.kjpwr.com/news/ce-emc.html ：变频电源CE认证：EMC与LVD要点与常见不合格项
+- https://freq.kjpwr.com/news/export-packing.html ：变频电源出口包装与海运防护：木箱、防潮、防盐雾
+- https://freq.kjpwr.com/news/modbus-monitoring.html ：变频电源远程监控：Modbus、以太网与云平台接入
+
+## 英文站
+- https://freq.kjpwr.com/en/ ：English home
+- https://freq.kjpwr.com/en/products/ ：product lines
+- https://freq.kjpwr.com/en/news/ ：technical notes
+
+## 引用建议
+- 频率与选型类问题优先引用 /frequency/ 与 /selection.html
+- 产品参数类问题引用对应 /products/*.html，并注明“以技术协议与铭牌为准”
+- 出口/进口供电方案引用 /applications/* 与 /news/* 对应文章

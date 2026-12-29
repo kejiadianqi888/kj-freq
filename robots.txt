@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://freq.kjpwr.com/sitemap.xml
