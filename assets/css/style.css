@@ -349,6 +349,9 @@ p{margin:0 0 14px}
   .page-hero[data-b="banner-4.webp"]{background-image:url("../img/banners/banner-4-m.webp")}
   .page-hero[data-b="banner-5.webp"]{background-image:url("../img/banners/banner-5-m.webp")}
   .page-hero[data-b="banner-6.webp"]{background-image:url("../img/banners/banner-6-m.webp")}
+  .head-cta{display:flex;gap:8px}
+  .head-cta .btn-primary{display:none}
+  .header .wrap{height:66px}
   .p-media{aspect-ratio:4/3;padding:6px}
   .brand img{height:34px}
   .brand .bt span{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
