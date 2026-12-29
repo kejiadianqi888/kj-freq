@@ -327,6 +327,9 @@ p{margin:0 0 14px}
   .header .wrap{gap:8px}
   .head-cta{flex-shrink:0}
 }
+/* 离屏区块延迟渲染，减少首屏资源与合成开销 */
+.sec{content-visibility:auto;contain-intrinsic-size:auto 900px}
+.hero,.page-hero{content-visibility:visible}
 /* 首屏轮播图 */
 .hero .slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* 场景卡背景图 */
