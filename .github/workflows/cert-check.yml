@@ -1,0 +1,53 @@
+name: cert-check
+on:
+  schedule:
+    - cron: '45 22 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: check TLS certificate
+        run: |
+          python3 - <<'PY'
+          import ssl, socket, datetime, sys, json, urllib.request
+          hosts = ["freq.kjpwr.com", "andian.kjpwr.com"]
+          bad = []
+          for h in hosts:
+              try:
+                  ctx = ssl.create_default_context()
+                  with socket.create_connection((h, 443), timeout=15) as s:
+                      with ctx.wrap_socket(s, server_hostname=h) as ss:
+                          cert = ss.getpeercert()
+                          exp = datetime.datetime.strptime(cert["notAfter"], "%b %d %H:%M:%S %Y %Z")
+                          days = (exp - datetime.datetime.utcnow()).days
+                          print(f"{h}: expires {exp.date()} ({days} days)")
+                          if days < 14:
+                              bad.append((h, days))
+              except Exception as e:
+                  print(f"{h}: TLS error {e}")
+                  bad.append((h, str(e)))
+          for h in hosts:
+              try:
+                  r = urllib.request.urlopen(f"https://{h}/robots.txt", timeout=20)
+                  print(f"{h}: HTTP {r.status}")
+              except Exception as e:
+                  print(f"{h}: HTTP error {e}")
+                  bad.append((h, str(e)))
+          if bad:
+              print("NEEDS ATTENTION:", bad)
+              sys.exit(1)
+          print("all certificates healthy")
+          PY
+      - name: open issue when unhealthy
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = 'TLS/HTTPS 巡检异常：' + new Date().toISOString().slice(0,10);
+            const body = '自动巡检发现证书或 HTTPS 访问异常，请检查 GitHub Pages 证书状态与 Enforce HTTPS 设置。日志见 Actions 运行记录。';
+            await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo, title, body});
