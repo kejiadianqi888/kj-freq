@@ -377,3 +377,10 @@ p{margin:0 0 14px}
   .burger{width:38px;height:38px;flex-shrink:0}
   .wrap{padding:0 14px}
 }
+
+/* 要点速读（GEO/AI 引用块） */
+.kf-tldr{margin:20px 0 26px;padding:18px 22px;background:linear-gradient(180deg,#f4f9ff,#eef6ff);border:1px solid #d9e8f8;border-left:4px solid var(--cyan);border-radius:10px}
+.kf-tldr .kf-tldr-h{margin:0 0 8px;color:var(--navy);font-size:15px;letter-spacing:.02em}
+.kf-tldr ul{margin:0;padding-left:20px}
+.kf-tldr li{font-size:14.5px;line-height:1.85;color:#33414f;margin:4px 0}
+@media (max-width:720px){.kf-tldr{padding:14px 16px}.kf-tldr li{font-size:14px}}

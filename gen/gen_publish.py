@@ -17,12 +17,12 @@ import pub_articles_5 as A5
 import pub_articles_en_2 as AE2
 import mass_data as MD
 import mass_data2 as MD2
-import mass_data3 as MD3
-_MP, _MA = MD.build_mass(int(os.environ.get("MASS_PAGES", "10000")))
+import kw_expand as KE4
+_MP, _MA = MD.build_mass(int(os.environ.get("MASS_PAGES", "15000")))
 _MP3, _MA3 = MD2.build_batch3(int(os.environ.get("MASS3_PRODUCTS", "1000")),
                               int(os.environ.get("MASS3_ARTICLES", "4000")))
-_MP4, _MA4 = MD3.build_batch4(int(os.environ.get("MASS4_PRODUCTS", "1000")),
-                              int(os.environ.get("MASS4_ARTICLES", "4400")))
+_MP4, _MA4 = KE4.build_batch4(int(os.environ.get("MASS4_PRODUCTS", "500")),
+                              int(os.environ.get("MASS4_ARTICLES", "1200")))
 
 OUT = os.environ.get("SITE_OUT") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
 TODAY = datetime.date.today().isoformat()
@@ -343,7 +343,9 @@ def article_jsonld(title, desc, url, kw, img, cat):
         "image": T.SITE + img,
         "articleSection": cat,
         "keywords": kw,
-        "author": {"@type": "Organization", "name": T.COMPANY},
+        "author": {"@type": "Organization", "name": T.COMPANY + "技术部", "parentOrganization": {"@type": "Organization", "name": T.COMPANY}},
+        "reviewedBy": {"@type": "Organization", "name": T.COMPANY},
+        "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".kf-tldr", "h1"]},
         "publisher": {"@type": "Organization", "name": T.COMPANY, "logo": {"@type": "ImageObject", "url": T.SITE + "/assets/img/logo.png"}},
         "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".kf-tldr", "h2"]},
     }
@@ -391,6 +393,17 @@ def spec_table(p):
             f'<p class="note">说明：以上为系列典型参数，容量 {p["cap"]}；具体电压、频率与结构以技术协议与出厂铭牌、检测报告为准。</p>')
 
 
+def product_tldr(p):
+    iv, if_ = p.get("in_v") or "380V", p.get("in_f") or "50Hz"
+    ov, of = p.get("out_v") or "", p.get("out_f") or ""
+    io = p.get("i_out") or ""
+    items = [f"输入 {iv}/{if_} → 输出 {ov}/{of}（{p.get('phase','三相四线')}），容量 {p['cap']}。",
+             f"输出额定电流约 {io}A，进线断路器按输入电流 1.25 倍选取，N 线不小于相线 1.45 倍。",
+             "选型核对电压、频率、相数三项铭牌，按启动冲击与同时系数取容量；环温超 40℃ 或海拔超 2000m 需降额。"]
+    lis = "".join(f"<li>{x}</li>" for x in items)
+    return f'<div class="kf-tldr"><p class="kf-tldr-h"><strong>要点速读</strong></p><ul>{lis}</ul></div>'
+
+
 def build_product_page(p, root="../../"):
     apps = "".join(f"<li>{a}</li>" for a in p["apps"])
     body_html = p.get("body_html")
@@ -422,7 +435,7 @@ def build_product_page(p, root="../../"):
     p_meta = {"path": f"products/{p['slug']}.html", "title": p["title"], "desc": p["desc"],
               "keywords": p["kw"], "h1": p["h1"], "sub": p["sub"], "banner": p["banner"],
               "crumb": [("产品中心", "/products/"), (p["name"], f"/products/{p['slug']}.html")],
-              "kind": "product", "product": p, "body": body_html}
+              "kind": "product", "product": p, "body": product_tldr(p) + body_html}
     return p_meta
 
 
@@ -440,6 +453,15 @@ def related_links(art, all_arts):
     return "、".join(links)
 
 
+def tldr_html(art):
+    """要点速读区块：GEO/AI 引用友好，放在正文导语之后。"""
+    faq_a = art["faqs"][0][1] if art.get("faqs") else ""
+    pit = art["pits"][0] if art.get("pits") else ""
+    items = [art["lede"][:96], faq_a[:104], pit[:104]]
+    lis = "".join(f"<li>{x}</li>" for x in items if x)
+    return f'<div class="kf-tldr"><p class="kf-tldr-h"><strong>要点速读</strong></p><ul>{lis}</ul></div>'
+
+
 def build_article_body(art, all_arts, idx=0):
     paras = "".join(f"<p>{x}</p>" for x in art["paras"])
     tbl_list = CAT_TABLE.get(art["cat"], [""])
@@ -447,7 +469,7 @@ def build_article_body(art, all_arts, idx=0):
     wl = WIRING.get(art["cat"], WIRING["技术选型"])
     wiring = wl[(idx * 2 + 1) % len(wl)]
     links = related_links(art, all_arts)
-    body = (f"<p><strong>{art['lede']}</strong></p>{paras}{art.get('extra_html','')}"
+    body = (f"<p><strong>{art['lede']}</strong></p>{tldr_html(art)}{paras}{art.get('extra_html','')}"
             f"{table}{wiring}{pitfalls_html(art['pits'])}{faq_html(art['faqs'])}")
     body += (f'<h2>相关页面</h2><p>继续看：{links}；产品选型可对照 '
              f'<a href="{fix_link(art["link"])}">对应产品与方案页</a>，'

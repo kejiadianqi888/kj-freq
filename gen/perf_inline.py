@@ -17,10 +17,9 @@ CSS_PATH = os.path.join(OUT, "assets", "css", "style.css")
 MARK = "<!--perf-critical-->"
 
 CRIT_TOKENS = (
-    ":root", "html", "body", "*,", "*{", "a{", "h1", "h2", "p{", "ul", "img",
+    ":root", "html", "body", "a{", "h1", "img",
     ".wrap", ".topbar", ".header", ".brand", ".nav", ".head-cta", ".burger",
-    ".hero", ".page-hero", '.page-hero[data-b=', ".crumb", ".btn", ".sec{", ".sec-head", ".grid",
-    ".p-card", ".p-media", ".p-body", ".cs", ".drawer", ".eyebrow",
+    ".hero", ".page-hero", '.page-hero[data-b=', ".crumb", ".btn", ".eyebrow", ".cs",
 )
 
 
@@ -56,7 +55,7 @@ def critical_css(css):
                     inner.append(f"{h2}{{{b2.strip()}}}")
             if inner:
                 block = f"{head}{{{''.join(inner)}}}"
-                if size + len(block) < 14000:
+                if size + len(block) < 8000:
                     out.append(block)
                     size += len(block)
             continue
@@ -64,7 +63,7 @@ def critical_css(css):
             continue
         if any(t in head for t in CRIT_TOKENS):
             rule = f"{head}{{{body.strip()}}}"
-            if size + len(rule) < 14000:
+            if size + len(rule) < 8000:
                 out.append(rule)
                 size += len(rule)
     crit = "".join(out)
