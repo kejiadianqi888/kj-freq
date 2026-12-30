@@ -1,0 +1,22 @@
+name: sync-gen7
+on:
+  push:
+    paths:
+      - '.github/workflows/sync7.yml'
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 修复 tpl.website_jsonld
+        run: |
+          curl -fsSL --retry 5 --retry-all-errors --max-time 300 "https://aka.doubaocdn.com/s/LOSI7zr812" -o /tmp/g7.zip
+          unzip -o /tmp/g7.zip -d .
+          grep -c 'def website_jsonld' gen/tpl.py
+          git config user.name "kj-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add gen/tpl.py
+          git commit -m "fix(gen): tpl 补 website_jsonld，修复 CI 构建中断" || true
+          git push
