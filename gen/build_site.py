@@ -42,6 +42,8 @@ def main():
         run(script)
     if os.path.isfile(os.path.join(GEN, "postopt.py")):
         run("postopt.py")
+    if os.path.isfile(os.path.join(GEN, "perf_inline.py")):
+        run("perf_inline.py")
     n = sum(len(f) for _, _, f in os.walk(OUT))
     print("built files:", n, flush=True)
 
