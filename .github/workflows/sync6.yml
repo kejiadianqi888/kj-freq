@@ -1,0 +1,22 @@
+name: sync-gen6
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/sync6.yml'
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 同步生成器（仅提交，构建由 publish 完成）
+        run: |
+          curl -fsSL --retry 5 --retry-all-errors --max-time 300 "https://aka.doubaocdn.com/s/M8gGOUOoS9" -o /tmp/g6.zip
+          unzip -o /tmp/g6.zip -d .
+          git config user.name "kj-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add gen
+          git commit -m "gen: 第四批扩量（2000-3000kVA + 拖车/并机）+ HowTo/speakable/twitter 卡" || true
+          git push
