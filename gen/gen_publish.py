@@ -17,7 +17,7 @@ import pub_articles_5 as A5
 import pub_articles_en_2 as AE2
 import mass_data as MD
 import mass_data2 as MD2
-_MP, _MA = MD.build_mass(int(os.environ.get("MASS_PAGES", "10000")))
+_MP, _MA = MD.build_mass(int(os.environ.get("MASS_PAGES", "15000")))
 _MP3, _MA3 = MD2.build_batch3(int(os.environ.get("MASS3_PRODUCTS", "1000")),
                               int(os.environ.get("MASS3_ARTICLES", "4000")))
 
@@ -453,7 +453,7 @@ def build_article_body(art, all_arts, idx=0):
 
 def build_article_page(art, all_arts, root="../../", idx=0):
     p_meta = {"path": f"news/{art['slug']}.html", "title": art["title"] + " - 科嘉电气",
-              "desc": art["lede"][:75], "keywords": art["kw"], "h1": art["title"],
+              "desc": art.get("desc") or art["lede"][:75], "keywords": art["kw"], "h1": art["title"],
               "sub": art["lede"][:60], "banner": pick(["banner-1.webp", "banner-2.webp", "banner-3.webp", "banner-4.webp", "banner-5.webp", "banner-6.webp"], art["slug"]),
               "crumb": [("新闻与技术", "/news/"), (CAT_NAME[art["cat"]], f"/news/{cat_slug(art['cat'])}/"), (art["title"][:18] + "…", f"/news/{art['slug']}.html")],
               "kind": "article", "body": build_article_body(art, all_arts, idx), "art": art}

@@ -184,6 +184,11 @@ def build_batch3(n_products=1000, n_articles=4000):
         art["lede"] = (f"{ctx['m']} 用 {ctx['v']}/{ctx['f']}，与国内 380V/50Hz 相比电压偏差约 {ctx['dv']}%、"
                        f"频率偏差约 {ctx['df']}%；按 {ctx['kva']}kVA 折算输出电流约 {ctx['iout']}A，"
                        f"这是本文所有结论的核算起点。")
+        # 标题补市场名，避免多国同电压制式造成同名
+        if it["mkt"][0] not in art["title"]:
+            art["title"] = f"{it['mkt'][0]}｜{art['title']}"
+        art["desc"] = (art["title"][:78] + f"。{ctx['iv']}/{ctx['if']} 转 {ctx['v']}/{ctx['f']}，"
+                        + art["lede"][:40] + "…")[:118]
         art["extra_html"] = (f"<p><strong>{_answer(ctx)}</strong></p>"
                              f"<h2>要点速览</h2><ul>{''.join(f'<li>{x}</li>' for x in _tldr(ctx))}</ul>"
                              f"{_table(ctx, seed)}{_steps(ctx, seed)}{_eeat(ctx, seed)}{_links(pairs, pr)}")

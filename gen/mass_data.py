@@ -347,7 +347,8 @@ def gen_products():
     items = []
     for mi, mkt in enumerate(MARKETS):
         for cap in CAPS:
-            for fi in sorted({h(mi, cap) % 5, (h(mi, cap) + 2) % 5, (h(mi, cap) + 3) % 5}):
+            for fi in sorted({h(mi, cap) % 5, (h(mi, cap) + 1) % 5, (h(mi, cap) + 2) % 5,
+                              (h(mi, cap) + 3) % 5, (h(mi, cap) + 4) % 5}):
                 form = FORMS[fi]
                 ctx = build_ctx(mkt, cap)
                 iv, if_ = ctx["iv"], ctx["if"]
@@ -384,7 +385,7 @@ def product_entry(it):
         img=PRODUCT_IMG[s % len(PRODUCT_IMG)], banner=BANNERS[(s + 1) % len(BANNERS)], cap=f"{cap}kVA",
         h1=name,
         sub=f"{mkt[0]} {ctx['v']}/{ctx['f']} 供电，输入 {ctx['iv']}/{ctx['if']}，输出纯正弦波，容量 {cap}kVA。",
-        title=f"{ctx['iv']}{ctx['if']}转{ctx['v']}{ctx['f']}变频电源{cap}kVA（{form[1]}）- 科嘉电气",
+        title=f"{mkt[0]} {ctx['iv']}{ctx['if']}转{ctx['v']}{ctx['f']}变频电源{cap}kVA（{form[1]}）- 科嘉电气",
         desc=(f"{ctx['iv']}/{ctx['if']} 转 {ctx['v']}/{ctx['f']} 变频电源 {cap}kVA，{form[1]}结构，输出纯正弦波，"
               f"电压精度 ±1%、频率精度 ±0.01Hz，用于{mkt[0]}设备测试与产线适配供电。"),
         intro=intro, apps=apps, wiring=wiring,
@@ -403,7 +404,7 @@ def gen_articles():
     contexts = MARKETS
     for ti, th in enumerate(THEMES):
         for mi, mkt in enumerate(contexts):
-            for k in range(6):
+            for k in range(12):
                 cap = CAPS[(mi * 3 + k * 5 + ti) % len(CAPS)]
                 ctx = build_ctx(mkt, cap)
                 slug = f"m{ti:02d}-{mi:02d}-{k}-{mkt[1].lower().replace('v','')}-{cap}kva".replace("hz", "")
@@ -415,6 +416,8 @@ def gen_articles():
 def article_entry(it):
     th, ctx, s = it["theme"], it["ctx"], it["seed"]
     title = fill(th[0], ctx)
+    if "{kva}" not in th[0]:
+        title = f"{title}（{it['cap']}kVA）"
     lede = fill(S["势"][s % len(S["势"])], ctx)
     k = it["k"] % 6
     scen = SCENARIOS[(s + it["k"]) % len(SCENARIOS)]
@@ -448,8 +451,10 @@ def article_entry(it):
         fill(S["险"][(s + 1) % len(S["险"])], ctx)[:60],
         fill(S["险"][(s + 3) % len(S["险"])], ctx)[:60],
     ]
+    _head = title if len(title) <= 78 else title[:78]
+    desc = f"{_head}。{ctx['iv']}/{ctx['if']} 转 {ctx['v']}/{ctx['f']}，" + lede[:40] + "…"
     return dict(slug=it["slug"], cat=th[1], title=title, kw=fill(th[2], ctx), link="/products/",
-                lede=lede, paras=paras, faqs=faqs, pits=pits)
+                desc=desc[:118], lede=lede, paras=paras, faqs=faqs, pits=pits)
 
 
 
@@ -536,11 +541,11 @@ def mass_product_body(p, ctx, seed):
 
 
 # ---------------- 对外入口 ----------------
-def build_mass(total=10000):
-    """返回 (products, articles)，按 15% 产品 / 85% 文章配比。"""
+def build_mass(total=20000):
+    """返回 (products, articles)，按约 25% 产品 / 75% 文章配比，按 total 自动伸缩。"""
     _USED.clear()
     prods = [product_entry(it) for it in gen_products()]
     arts = [article_entry(it) for it in gen_articles()]
-    prod_n = min(len(prods), max(0, total - 7120))
+    prod_n = min(len(prods), int(round(total * 0.25)))
     art_n = min(len(arts), total - prod_n)
     return prods[:prod_n], arts[:art_n]
