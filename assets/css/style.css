@@ -36,7 +36,9 @@ p{margin:0 0 14px}
 .topbar .tb-left{display:flex;gap:22px;flex-wrap:wrap}
 .topbar .tb-right{display:flex;gap:16px;align-items:center}
 .topbar .tb-contact{display:flex;align-items:center;gap:6px}
-.topbar svg{width:14px;height:14px}
+.topbar svg,.topbar .icn{width:14px;height:14px}
+.icn{width:18px;height:18px;flex:none}
+.cs-item .icn{width:24px;height:24px}
 .lang-switch{border:1px solid rgba(200,218,239,.4);border-radius:999px;padding:3px 12px;font-size:12px}
 
 /* 页头 */

@@ -484,6 +484,11 @@ def head(title, desc, keywords, canonical, extra_jsonld="", root="/", banner=Non
 """
 
 
+def icn(name, root="/"):
+    """统一图标：引用 assets/img/icons.svg 精灵，替代每页重复内联 SVG。"""
+    return f'<svg class="icn" aria-hidden="true"><use href="{root}assets/img/icons.svg#{name}"></use></svg>'
+
+
 def topbar(root="/", lang="cn"):
     if lang == "cn":
         switch = f'<a class="lang-switch" href="{root}en/">EN / English</a>'
@@ -550,18 +555,18 @@ def page_hero(title, sub, banner="banner-2.webp", crumb=(), root="/"):
 def float_cs(root="/", lang="cn"):
     if lang == "cn":
         return f"""<div class="cs">
-  <a class="cs-item cs-tel" href="tel:{PHONE}">{FLOAT_SVG['phone']}<span class="cs-pop"><b>销售与技术咨询</b>{PHONE_SHOW}</span></a>
-  <div class="cs-item cs-wx">{FLOAT_SVG['wechat']}<span class="cs-pop"><b>微信扫码咨询</b><img src="{root}assets/img/wechat-qr.webp" alt="微信二维码"></span></div>
-  <a class="cs-item cs-wa" href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">{FLOAT_SVG['wa']}<span class="cs-pop"><b>WhatsApp</b>{WHATSAPP}</span></a>
-  <a class="cs-item cs-mail" href="{root}contact.html">{FLOAT_SVG['mail']}<span class="cs-pop"><b>在线询盘</b>留言后 24 小时内回复</span></a>
-  <div class="cs-item cs-top">{FLOAT_SVG['top']}</div>
+  <a class="cs-item cs-tel" href="tel:{PHONE}">{icn('phone', root)}<span class="cs-pop"><b>销售与技术咨询</b>{PHONE_SHOW}</span></a>
+  <div class="cs-item cs-wx">{icn('wechat', root)}<span class="cs-pop"><b>微信扫码咨询</b><img src="{root}assets/img/wechat-qr.webp" alt="微信二维码"></span></div>
+  <a class="cs-item cs-wa" href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">{icn('wa', root)}<span class="cs-pop"><b>WhatsApp</b>{WHATSAPP}</span></a>
+  <a class="cs-item cs-mail" href="{root}contact.html">{icn('mail', root)}<span class="cs-pop"><b>在线询盘</b>留言后 24 小时内回复</span></a>
+  <div class="cs-item cs-top">{icn('top', root)}</div>
 </div>"""
     return f"""<div class="cs">
-  <a class="cs-item cs-tel" href="tel:+8615820090586">{FLOAT_SVG['phone']}<span class="cs-pop"><b>Sales &amp; Support</b>+86 158 2009 0586</span></a>
-  <div class="cs-item cs-wx">{FLOAT_SVG['wechat']}<span class="cs-pop"><b>WeChat</b><img src="{root}assets/img/wechat-qr.webp" alt="WeChat QR"></span></div>
-  <a class="cs-item cs-wa" href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">{FLOAT_SVG['wa']}<span class="cs-pop"><b>WhatsApp</b>{WHATSAPP}</span></a>
-  <a class="cs-item cs-mail" href="{root}en/contact.html">{FLOAT_SVG['mail']}<span class="cs-pop"><b>Inquiry</b>Reply within 24 hours</span></a>
-  <div class="cs-item cs-top">{FLOAT_SVG['top']}</div>
+  <a class="cs-item cs-tel" href="tel:+8615820090586">{icn('phone', root)}<span class="cs-pop"><b>Sales &amp; Support</b>+86 158 2009 0586</span></a>
+  <div class="cs-item cs-wx">{icn('wechat', root)}<span class="cs-pop"><b>WeChat</b><img src="{root}assets/img/wechat-qr.webp" alt="WeChat QR"></span></div>
+  <a class="cs-item cs-wa" href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">{icn('wa', root)}<span class="cs-pop"><b>WhatsApp</b>{WHATSAPP}</span></a>
+  <a class="cs-item cs-mail" href="{root}en/contact.html">{icn('mail', root)}<span class="cs-pop"><b>Inquiry</b>Reply within 24 hours</span></a>
+  <div class="cs-item cs-top">{icn('top', root)}</div>
 </div>"""
 
 
@@ -659,8 +664,8 @@ def footer(root="/", lang="cn"):
     <div class="about">
       <h5>{COMPANY if lang=='cn' else 'Shandong Kejia Electric Co., Ltd.'}</h5>
       <p>{'专注变频变压电源与频率转换设备的研发制造，覆盖 50Hz / 60Hz / 400Hz 及 100–2000Hz 宽频段，为外贸出口设备、进口设备、航空地面保障、船舶岸电与中频工艺提供成套供电方案。' if lang=='cn' else 'Manufacturer of frequency conversion power supplies covering 50Hz, 60Hz, 400Hz and 100–2000Hz wideband, serving export equipment testing, imported machinery, aviation ground support, marine shore power and medium-frequency processes.'}</p>
-      <div class="contact-line">{FLOAT_SVG['phone']}{PHONE_SHOW if lang=='cn' else '+86 158 2009 0586'}</div>
-      <div class="contact-line">{FLOAT_SVG['mail']}{EMAIL}</div>
+      <div class="contact-line">{icn('phone', root)}{PHONE_SHOW if lang=='cn' else '+86 158 2009 0586'}</div>
+      <div class="contact-line">{icn('mail', root)}{EMAIL}</div>
     </div>
     <div><h5>{'快速导航' if lang=='cn' else 'Navigation'}</h5><ul>{nav_col}</ul></div>
     <div><h5>{'核心产品' if lang=='cn' else 'Products'}</h5><ul>{prod_col}</ul></div>

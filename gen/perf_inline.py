@@ -45,25 +45,25 @@ def split_rules(css):
     return rules
 
 
-def critical_css(css):
+def critical_css(css, tokens=CRIT_TOKENS, limit=8000):
     out, size = [], 0
     for head, body in split_rules(css):
         if head.startswith("@media"):
             inner = []
             for h2, b2 in split_rules(body):
-                if any(t in h2 for t in CRIT_TOKENS):
+                if any(t in h2 for t in tokens):
                     inner.append(f"{h2}{{{b2.strip()}}}")
             if inner:
                 block = f"{head}{{{''.join(inner)}}}"
-                if size + len(block) < 8000:
+                if size + len(block) < limit:
                     out.append(block)
                     size += len(block)
             continue
         if head.startswith("@"):
             continue
-        if any(t in head for t in CRIT_TOKENS):
+        if any(t in head for t in tokens):
             rule = f"{head}{{{body.strip()}}}"
-            if size + len(rule) < 8000:
+            if size + len(rule) < limit:
                 out.append(rule)
                 size += len(rule)
     crit = "".join(out)
@@ -72,7 +72,26 @@ def critical_css(css):
     return crit
 
 
-def process(path, crit):
+CRIT_MINI_TOKENS = (
+    ":root", "html", "body", "a{", "h1", "p{", "img",
+    ".wrap", ".topbar", ".header", ".brand", ".nav", ".head-cta", ".burger",
+    ".hero", ".page-hero", '.page-hero[data-b=', ".crumb", ".btn", ".cs",
+)
+
+HUB = {
+    "index.html", "en/index.html", "products/index.html", "news/index.html",
+    "applications/index.html", "frequency/index.html", "selection.html",
+    "contact.html", "en/contact.html", "about.html", "support.html",
+    "en/products/index.html", "en/news/index.html", "products/page-2.html",
+    "products/page-3.html", "news/all/page-1.html",
+}
+
+
+def depth_of(relpath):
+    return relpath.count(os.sep) + relpath.count("/")
+
+
+def process(path, crit, inline=True):
     html = open(path, encoding="utf-8").read()
     if 'class="cs"' not in html and "<html" not in html:
         return False
@@ -83,7 +102,8 @@ def process(path, crit):
         html = re.sub(re.escape(MARK) + r".*?" + re.escape("<!--/perf-critical-->"), link, html, flags=re.S)
     if link not in html:
         return False
-    block = (MARK + f"<style>{crit}</style>"
+    inline_css = f"<style>{crit}</style>" if inline else ""
+    block = (MARK + inline_css +
              f'<link rel="preload" as="style" href="{root}assets/css/style.css">'
              f'<link rel="stylesheet" href="{root}assets/css/style.css" media="print" '
              f"onload=\"this.media='all';this.onload=null\">"
@@ -96,13 +116,20 @@ def process(path, crit):
 
 def main():
     css = open(CSS_PATH, encoding="utf-8").read()
-    crit = critical_css(css)
-    print("critical css bytes:", len(crit))
+    crit = critical_css(css, CRIT_TOKENS, 8000)
+    crit_mini = critical_css(css, CRIT_MINI_TOKENS, 5600)
+    print("critical css bytes:", len(crit), "| mini:", len(crit_mini))
     n = 0
+    n_inline = n_ext = 0
     for f in glob.glob(os.path.join(OUT, "**", "*.html"), recursive=True):
-        if process(f, crit):
-            n += 1
-    print("inlined:", n)
+        rel = os.path.relpath(f, OUT).replace(os.sep, "/")
+        inline = rel in HUB
+        if process(f, crit if inline else crit_mini, True):
+            if inline:
+                n_inline += 1
+            else:
+                n_ext += 1
+    print(f"inlined: {n_inline} hub pages, external-async: {n_ext} pages")
 
 
 if __name__ == "__main__":
