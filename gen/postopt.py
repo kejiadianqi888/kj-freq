@@ -79,6 +79,7 @@ def append_css():
 
 def main():
     n = 0
+    d = 0
     for f in glob.glob(os.path.join(ROOT, "**", "*.html"), recursive=True):
         html = open(f, encoding="utf-8").read()
         if MARK in html:
@@ -94,10 +95,14 @@ def main():
                'imagesizes="100vw" fetchpriority="high">' % (r, b, r, m, r, b) +
                "<!--/perf-preload-->")
         html = html.replace("</head>", tag + "\n</head>", 1)
+        # 非首屏脚本统一 defer，避免阻塞首屏解析
+        if 'assets/js/lang.js">' in html and 'assets/js/lang.js" defer' not in html:
+            html = html.replace('assets/js/lang.js">', 'assets/js/lang.js" defer>')
+            d += 1
         open(f, "w", encoding="utf-8").write(html)
         n += 1
     append_css()
-    print("已为 %d 个页面插入首屏图片 preload" % n)
+    print("已为 %d 个页面插入首屏图片 preload；%d 个页面脚本改为 defer" % (n, d))
 
 
 if __name__ == "__main__":

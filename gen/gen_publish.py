@@ -16,14 +16,17 @@ import pub_articles_4 as A4
 import pub_articles_5 as A5
 import pub_articles_en_2 as AE2
 import mass_data as MD
+import mass_data2 as MD2
 _MP, _MA = MD.build_mass(int(os.environ.get("MASS_PAGES", "10000")))
+_MP3, _MA3 = MD2.build_batch3(int(os.environ.get("MASS3_PRODUCTS", "1000")),
+                              int(os.environ.get("MASS3_ARTICLES", "4000")))
 
 OUT = os.environ.get("SITE_OUT") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
-TODAY = datetime.date(2026, 12, 30).isoformat()
+TODAY = datetime.date.today().isoformat()
 
-ARTS_ZH = A1.ART + A2.ART + A3.ART + A4.ART + A5.ART + _MA
+ARTS_ZH = A1.ART + A2.ART + A3.ART + A4.ART + A5.ART + _MA + _MA3
 ARTS_EN = AE.ART + AE2.ART
-PRODUCTS = PP.PRODUCTS + PP2.PRODUCTS + _MP
+PRODUCTS = PP.PRODUCTS + PP2.PRODUCTS + _MP + _MP3
 
 
 
@@ -440,7 +443,8 @@ def build_article_body(art, all_arts, idx=0):
     wl = WIRING.get(art["cat"], WIRING["技术选型"])
     wiring = wl[(idx * 2 + 1) % len(wl)]
     links = related_links(art, all_arts)
-    body = f"<p><strong>{art['lede']}</strong></p>{paras}{table}{wiring}{pitfalls_html(art['pits'])}{faq_html(art['faqs'])}"
+    body = (f"<p><strong>{art['lede']}</strong></p>{paras}{art.get('extra_html','')}"
+            f"{table}{wiring}{pitfalls_html(art['pits'])}{faq_html(art['faqs'])}")
     body += (f'<h2>相关页面</h2><p>继续看：{links}；产品选型可对照 '
              f'<a href="{fix_link(art["link"])}">对应产品与方案页</a>，'
              f'或到<a href="/selection.html">选型与下载</a>取参数表。</p>')
@@ -586,7 +590,7 @@ def build_all():
                 f'<a class="p-card reveal" href="/news/{a["slug"]}.html"><div class="p-body"><h3>{a["title"]}</h3>'
                 f'<p>{a["lede"][:78]}…</p><span class="p-more">阅读全文</span></div></a>' for a in chunk)
             pager = _pager(f"/news/{cs}/", pg, pages_total)
-            rel = "../" * 3 if pg > 1 else "../../"
+            rel = "../../"
             name = f"{CAT_NAME[cat]}" if pg == 1 else f"{CAT_NAME[cat]}（第 {pg} 页）"
             html = T.head(f"{name}｜变频变压电源技术文章 - 科嘉电气",
                           f"{CAT_NAME[cat]}相关技术文章共 {len(arts)} 篇，第 {pg}/{pages_total} 页：选型、接线、验收与常见误区，覆盖 50Hz/60Hz/400Hz/100–2000Hz 变频变压电源。",
@@ -655,7 +659,7 @@ def build_all():
 
     # ---- 英文新闻索引 ----
     en_cards = "".join(
-        f'<a class="p-card" href="../en/news/{a["slug"]}.html"><div class="p-body"><h3>{a["title"]}</h3>'
+        f'<a class="p-card" href="{a["slug"]}.html"><div class="p-body"><h3>{a["title"]}</h3>'
         f'<p>{a["lede"][:80]}…</p><span class="p-more">Read more</span></div></a>' for a in ARTS_EN)
     head = T.head("News & Technical Notes｜Frequency Conversion Power Supply - KJ Electric",
                   "Technical articles on 50Hz to 60Hz conversion, 60Hz to 50Hz adaptation, 400Hz ground power and wideband 100–2000Hz supplies.",
@@ -749,7 +753,7 @@ def append_products_index():
     # 分页页
     for pg in range(1, total + 1):
         chunk = ordered[(pg - 1) * PER: pg * PER]
-        rel = "../../"
+        rel = "../"
         html = T.head(f"产品矩阵 第 {pg}/{total} 页｜变频变压电源按电压与频率选型 - 科嘉电气",
                       f"变频变压电源产品矩阵，共 {len(PRODUCTS)} 个机型，第 {pg} 页：按目的国电压、频率与容量直接对号入座，含 50Hz/60Hz/400Hz/宽频/稳频稳压全线。",
                       "变频电源产品,50Hz转60Hz,400Hz电源,宽频电源,稳频稳压", f"/products/page-{pg}.html",
