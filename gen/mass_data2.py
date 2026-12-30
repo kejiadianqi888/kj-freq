@@ -119,9 +119,8 @@ def _table(ctx, seed=0):
 
 def _steps(ctx, seed):
     grp = STEPS[seed % len(STEPS)]
-    rot = seed % len(grp)
-    grp = grp[rot:] + grp[:rot]
-    h2 = ("<h2>实施步骤</h2>" if seed % 2 else "<h2>按这个顺序落地：五步走完</h2>")
+    h2 = ["<h2>实施步骤</h2>", "<h2>按这个顺序落地：五步走完</h2>",
+          "<h2>从核参数到签字：五步落地</h2>"][seed % 3]
     return h2 + "<ol>" + "".join(f"<li>{s.format(**ctx)}</li>" for s in grp) + "</ol>"
 
 def _eeat(ctx, seed):
