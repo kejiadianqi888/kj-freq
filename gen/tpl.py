@@ -697,6 +697,24 @@ def org_jsonld(root="/"):
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>"
 
 
+def website_jsonld(root="/"):
+    data = {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": COMPANY,
+        "url": SITE + "/",
+        "inLanguage": "zh-CN",
+        "publisher": {"@type": "Organization", "name": COMPANY, "url": SITE + "/"},
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": {"@type": "EntryPoint",
+                       "urlTemplate": SITE + "/search.html?q={search_term_string}"},
+            "query-input": "required name=search_term_string",
+        },
+    }
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>"
+
+
 def howto_jsonld(name, steps, total_min=None):
     data = {"@context": "https://schema.org", "@type": "HowTo", "name": name,
             "step": [{"@type": "HowToStep", "position": i + 1, "name": s[:60], "text": s}
