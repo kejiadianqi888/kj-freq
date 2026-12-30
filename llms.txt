@@ -8,7 +8,7 @@
 - 场景：外贸出口设备测试、进口设备国内供电、航空地面保障、船舶岸电、中频感应加热、实验室与认证测试
 - 联系：158-2009-0586 / 15820090586@163.com / 济南市章丘区世纪大道1617号
 
-## 产品线（24 个机型页）
+## 产品线（39 个机型页）
 - https://freq.kjpwr.com/products/380v-50hz-to-440v-60hz.html ：380V/50Hz 转 440V/60Hz 变频电源（10–500kVA）
 - https://freq.kjpwr.com/products/380v-50hz-to-480v-60hz.html ：380V/50Hz 转 480V/60Hz 变频电源（10–500kVA）
 - https://freq.kjpwr.com/products/220v-50hz-to-110v-60hz.html ：220V/50Hz 转 110V/60Hz 变频电源（1–30kVA）
@@ -33,8 +33,23 @@
 - https://freq.kjpwr.com/products/25hz-railway.html ：25Hz 铁路信号电源（1–20kVA）
 - https://freq.kjpwr.com/products/16-7hz-railway.html ：16.7Hz 铁路牵引电源（50–500kVA）
 - https://freq.kjpwr.com/products/cvcf-380v.html ：380V 稳频稳压电源（CVCF）（10–300kVA）
+- https://freq.kjpwr.com/products/380v-50hz-to-208v-60hz.html ：380V/50Hz 转 208V/60Hz 变频电源（10–200kVA）
+- https://freq.kjpwr.com/products/380v-50hz-to-460v-60hz.html ：380V/50Hz 转 460V/60Hz 变频电源（10–500kVA）
+- https://freq.kjpwr.com/products/380v-50hz-to-600v-60hz.html ：380V/50Hz 转 600V/60Hz 变频电源（30–500kVA）
+- https://freq.kjpwr.com/products/380v-50hz-to-220v-60hz-3ph.html ：380V/50Hz 转 220V/60Hz 三相变频电源（10–200kVA）
+- https://freq.kjpwr.com/products/220v-50hz-to-120v-60hz.html ：220V/50Hz 转 120V/60Hz 变频电源（1–20kVA）
+- https://freq.kjpwr.com/products/50-60hz-switch-100kva.html ：50/60Hz 双频切换变频电源 100kVA（30–300kVA）
+- https://freq.kjpwr.com/products/container-250kva-50hz-to-60hz.html ：集装箱式 250kVA 50Hz 转 60Hz 电源（100–1000kVA）
+- https://freq.kjpwr.com/products/380v-50hz-to-400v-60hz.html ：380V/50Hz 转 400V/60Hz 变频电源（10–300kVA）
+- https://freq.kjpwr.com/products/480v-60hz-to-400v-50hz.html ：480V/60Hz 转 400V/50Hz 变频电源（10–300kVA）
+- https://freq.kjpwr.com/products/200v-60hz-to-380v-50hz.html ：200V/60Hz 转 380V/50Hz 变频电源（10–200kVA）
+- https://freq.kjpwr.com/products/110v-60hz-to-220v-50hz.html ：110V/60Hz 转 220V/50Hz 变频电源（1–30kVA）
+- https://freq.kjpwr.com/products/115v-400hz-30kva.html ：115V/200V 400Hz 中频电源 30kVA（10–90kVA）
+- https://freq.kjpwr.com/products/400hz-90kva-parallel.html ：400Hz 中频电源 90kVA 并机系统（90–270kVA）
+- https://freq.kjpwr.com/products/100-2000hz-200kva.html ：100–2000Hz 宽频电源 200kVA（50–500kVA）
+- https://freq.kjpwr.com/products/25hz-railway-power.html ：25Hz 铁路信号电源（5–100kVA）
 
-## 技术文章（74 篇 + 英文 6 篇）
+## 技术文章（125 篇 + 英文 12 篇）
 - https://freq.kjpwr.com/news/zex-port-60hz-selection.html ：50Hz转60Hz变频电源怎么选？出口设备的频率匹配全流程
 - https://freq.kjpwr.com/news/us-480v-60hz-scheme.html ：国产380V/50Hz设备出口美国：60Hz与480V供电方案怎么落地
 - https://freq.kjpwr.com/news/brazil-60hz-power.html ：出口巴西的电源难题：127V/220V 60Hz怎么配变频电源

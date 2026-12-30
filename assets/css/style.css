@@ -318,8 +318,7 @@ p{margin:0 0 14px}
   .two-col>aside{order:2}
   .cs{bottom:70px;right:12px}
   .cs-item{width:50px;height:50px}
-}
-/* perf: hero-img */
+}/* perf: hero-img */
 /* 窄屏头部防溢出 */
 @media (max-width:1500px){
   .head-phone{display:none}
