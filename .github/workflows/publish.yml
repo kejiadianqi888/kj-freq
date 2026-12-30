@@ -3,6 +3,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      indexnow_full:
+        description: 'Push all URLs to IndexNow'
+        type: boolean
+        default: false
   schedule:
     - cron: '20 21 * * *'
 permissions:
@@ -29,3 +34,42 @@ jobs:
           path: '_out'
       - id: deployment
         uses: actions/deploy-pages@v4
+  indexnow:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: rebuild url list (light)
+        run: python3 gen/build_site.py
+      - name: push to indexnow
+        env:
+          FULL: ${{ github.event.inputs.indexnow_full }}
+        run: |
+          python3 - <<'PY'
+          import glob, json, os, re, urllib.request
+          urls = []
+          for f in sorted(glob.glob('_out/sitemap-*.xml')):
+              urls += re.findall(r'<loc>([^<]+)</loc>', open(f, encoding='utf-8').read())
+          print('total urls', len(urls))
+          key = '6ab94e11b2e51f7bcccde77dc118d470'
+          if os.environ.get('FULL') == 'true':
+              batch = urls
+          else:
+              home = [u for u in urls if u.count('/') <= 3]
+              rest = [u for u in urls if u not in home]
+              batch = (home + rest)[:1000]
+          ok = 0
+          for i in range(0, len(batch), 2000):
+              body = json.dumps({'host': 'freq.kjpwr.com', 'key': key,
+                                 'keyLocation': f'https://freq.kjpwr.com/{key}.txt',
+                                 'urlList': batch[i:i+2000]}).encode()
+              req = urllib.request.Request('https://api.indexnow.org/indexnow', data=body,
+                                           headers={'Content-Type': 'application/json; charset=utf-8'})
+              try:
+                  r = urllib.request.urlopen(req, timeout=60)
+                  print(i, r.status)
+                  ok += 1
+              except Exception as e:
+                  print(i, 'error', e)
+          print('batches ok', ok)
+          PY
