@@ -145,7 +145,7 @@ def render_home(root=""):
 
 {form_band(root)}
 """
-    extra = T.org_jsonld("/") + T.breadcrumb_jsonld([("首页", "/")])
+    extra = T.org_jsonld("/") + T.website_jsonld("/") + T.breadcrumb_jsonld([("首页", "/")])
     return shell(p, root, body, extra)
 
 

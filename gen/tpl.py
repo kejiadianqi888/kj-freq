@@ -452,6 +452,9 @@ LANG_REDIRECT_JS = r"""
 
 
 def head(title, desc, keywords, canonical, extra_jsonld="", root="/", banner=None):
+    # 首页 canonical 规范化为根路径，避免 / 与 /index.html 重复收录
+    if canonical in ("/index.html", "index.html", ""):
+        canonical = "/"
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -462,6 +465,11 @@ def head(title, desc, keywords, canonical, extra_jsonld="", root="/", banner=Non
 <meta name="keywords" content="{keywords}">
 <link rel="canonical" href="{SITE}{canonical}">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{SITE}/assets/img/products/p-50to60.webp">
 <meta property="og:site_name" content="{COMPANY}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
@@ -688,6 +696,19 @@ def org_jsonld(root="/"):
                     "streetAddress": "世纪大道1617号"},
         "description": "变频变压电源、50Hz/60Hz 频率转换电源、400Hz 中频航空电源、100–2000Hz 宽频电源制造商。",
         "sameAs": [SITE],
+    }
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>"
+
+
+def website_jsonld(root="/"):
+    data = {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": COMPANY,
+        "alternateName": "KJ Electric",
+        "url": SITE + "/",
+        "inLanguage": ["zh-CN", "en"],
+        "publisher": {"@type": "Organization", "name": COMPANY, "url": SITE + "/"},
     }
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>"
 
