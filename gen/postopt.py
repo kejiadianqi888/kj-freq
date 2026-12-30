@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""构建后处理：为每页插入首屏图片 preload，CSS 性能块与非首屏脚本 defer（幂等）。"""
+"""构建后处理：为每页插入首屏图片 preload，压缩无用属性（幂等）。"""
 import os, re, glob
 
 ROOT = os.environ.get("SITE_OUT") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
@@ -22,6 +22,8 @@ def banner_of(html):
     return None
 
 
+
+
 def append_css():
     path = os.path.join(ROOT, "assets", "css", "style.css")
     css = open(path, encoding="utf-8").read()
@@ -40,6 +42,11 @@ def append_css():
   .header .wrap{gap:8px}
   .head-cta{flex-shrink:0}
 }
+/* AI/GEO：要点速览块（speakable 选择器 .kf-tldr） */
+.kf-tldr{background:#f2f9ff;border:1px solid #d8ecfb;border-left:4px solid var(--cyan);border-radius:12px;padding:16px 20px;margin:18px 0 24px}
+.kf-tldr b{display:block;color:var(--navy);font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+.kf-tldr ul{margin:0;padding-left:18px}
+.kf-tldr li{font-size:14.5px;margin-bottom:4px}
 /* 离屏区块延迟渲染，减少首屏资源与合成开销 */
 .sec{content-visibility:auto;contain-intrinsic-size:auto 900px}
 .hero,.page-hero{content-visibility:visible}
@@ -82,6 +89,7 @@ def append_css():
   .wrap{padding:0 14px}
 }
 """
+
     open(path, "w", encoding="utf-8").write(css + block)
     print("CSS 性能块已写入，%d 张横幅" % len(banners))
 

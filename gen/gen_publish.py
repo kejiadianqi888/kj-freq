@@ -17,16 +17,19 @@ import pub_articles_5 as A5
 import pub_articles_en_2 as AE2
 import mass_data as MD
 import mass_data2 as MD2
-_MP, _MA = MD.build_mass(int(os.environ.get("MASS_PAGES", "15000")))
+import mass_data3 as MD3
+_MP, _MA = MD.build_mass(int(os.environ.get("MASS_PAGES", "10000")))
 _MP3, _MA3 = MD2.build_batch3(int(os.environ.get("MASS3_PRODUCTS", "1000")),
                               int(os.environ.get("MASS3_ARTICLES", "4000")))
+_MP4, _MA4 = MD3.build_batch4(int(os.environ.get("MASS4_PRODUCTS", "1000")),
+                              int(os.environ.get("MASS4_ARTICLES", "4400")))
 
 OUT = os.environ.get("SITE_OUT") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
 TODAY = datetime.date.today().isoformat()
 
-ARTS_ZH = A1.ART + A2.ART + A3.ART + A4.ART + A5.ART + _MA + _MA3
+ARTS_ZH = A1.ART + A2.ART + A3.ART + A4.ART + A5.ART + _MA + _MA3 + _MA4
 ARTS_EN = AE.ART + AE2.ART
-PRODUCTS = PP.PRODUCTS + PP2.PRODUCTS + _MP + _MP3
+PRODUCTS = PP.PRODUCTS + PP2.PRODUCTS + _MP + _MP3 + _MP4
 
 
 
@@ -342,6 +345,7 @@ def article_jsonld(title, desc, url, kw, img, cat):
         "keywords": kw,
         "author": {"@type": "Organization", "name": T.COMPANY},
         "publisher": {"@type": "Organization", "name": T.COMPANY, "logo": {"@type": "ImageObject", "url": T.SITE + "/assets/img/logo.png"}},
+        "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".kf-tldr", "h2"]},
     }
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>"
 
@@ -453,7 +457,7 @@ def build_article_body(art, all_arts, idx=0):
 
 def build_article_page(art, all_arts, root="../../", idx=0):
     p_meta = {"path": f"news/{art['slug']}.html", "title": art["title"] + " - 科嘉电气",
-              "desc": art.get("desc") or art["lede"][:75], "keywords": art["kw"], "h1": art["title"],
+              "desc": art["lede"][:75], "keywords": art["kw"], "h1": art["title"],
               "sub": art["lede"][:60], "banner": pick(["banner-1.webp", "banner-2.webp", "banner-3.webp", "banner-4.webp", "banner-5.webp", "banner-6.webp"], art["slug"]),
               "crumb": [("新闻与技术", "/news/"), (CAT_NAME[art["cat"]], f"/news/{cat_slug(art['cat'])}/"), (art["title"][:18] + "…", f"/news/{art['slug']}.html")],
               "kind": "article", "body": build_article_body(art, all_arts, idx), "art": art}
@@ -494,7 +498,8 @@ def render_article(p, root="../../"):
     jsonld = (T.org_jsonld(root) + T.breadcrumb_jsonld([("首页", "/")] + [(n, u) for n, u in p["crumb"]])
               + article_jsonld(art["title"], p["desc"], "/" + p["path"], art["kw"],
                                "/assets/img/gallery/g-test-3.webp", CAT_NAME[art["cat"]])
-              + T.faq_jsonld(pairs))
+              + T.faq_jsonld(pairs)
+              + (T.howto_jsonld(art["title"], art["howto"], 30) if art.get("howto") else ""))
     body = T.page_hero(p["h1"], p["sub"], p["banner"], p["crumb"][:-1], root)
     body += f"""
 <section class="sec"><div class="wrap"><div class="two-col">
