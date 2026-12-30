@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""构建后处理：为每页插入首屏图片 preload，压缩无用属性（幂等）。"""
+"""构建后处理：为每页插入首屏图片 preload，CSS 性能块与非首屏脚本 defer（幂等）。"""
 import os, re, glob
 
 ROOT = os.environ.get("SITE_OUT") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
@@ -20,8 +20,6 @@ def banner_of(html):
     if m:
         return m.group(1)
     return None
-
-
 
 
 def append_css():
@@ -71,6 +69,17 @@ def append_css():
   .cs-item{width:46px;height:46px}
   .page-hero{padding:66px 0 48px}
   .page-hero p{font-size:14.5px}
+}
+
+@media (max-width:430px){
+  .header .wrap{padding:0 14px;gap:6px}
+  .brand img{height:32px;width:auto}
+  .brand .bt span{display:none}
+  .brand .bt b{font-size:15.5px}
+  .head-cta{gap:6px}
+  .head-cta .btn-primary{display:none}
+  .burger{width:38px;height:38px;flex-shrink:0}
+  .wrap{padding:0 14px}
 }
 """
     open(path, "w", encoding="utf-8").write(css + block)
