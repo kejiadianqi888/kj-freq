@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """生成整站 HTML。"""
+ROBOTS_INLINE = "User-agent: *\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: Applebot-Extended\nAllow: /\nUser-agent: Amazonbot\nAllow: /\nUser-agent: meta-externalagent\nAllow: /\nUser-agent: CCBot\nAllow: /\n\nSitemap: %s/sitemap.xml\n"
 import os, json, shutil
 import tpl as T
 import content_cn as C
@@ -775,7 +776,7 @@ def build():
     sm.append("</urlset>")
     write("sitemap.xml", "\n".join(sm))
 
-    write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % T.SITE)
+    write("robots.txt", ROBOTS_INLINE % T.SITE)
     write("CNAME", "freq.kjpwr.com\n")
     write("404.html", pages["index.html"].replace("<title>", "<title>404 - ").replace(
         "</h1>", "</h1>", 1).replace('class="hero"', 'class="hero"', 1))

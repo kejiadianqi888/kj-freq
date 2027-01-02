@@ -3,6 +3,7 @@
 运行：python3 gen_publish.py
 产物写入 ../site（与 build.py 的产物合并，不覆盖原有页面）。
 """
+ROBOTS_INLINE = "User-agent: *\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: Applebot-Extended\nAllow: /\nUser-agent: Amazonbot\nAllow: /\nUser-agent: meta-externalagent\nAllow: /\nUser-agent: CCBot\nAllow: /\n\nSitemap: %s/sitemap.xml\n"
 import os, re, json, hashlib, datetime
 import tpl as T
 import build as B
@@ -18,6 +19,7 @@ import pub_articles_en_2 as AE2
 import mass_data as MD
 import mass_data2 as MD2
 import kw_expand as KE4
+import kw10k as K10
 _MP, _MA = MD.build_mass(int(os.environ.get("MASS_PAGES", "15000")))
 _MP3, _MA3 = MD2.build_batch3(int(os.environ.get("MASS3_PRODUCTS", "1000")),
                               int(os.environ.get("MASS3_ARTICLES", "4000")))
@@ -27,7 +29,8 @@ _MP4, _MA4 = KE4.build_batch4(int(os.environ.get("MASS4_PRODUCTS", "500")),
 OUT = os.environ.get("SITE_OUT") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
 TODAY = datetime.date.today().isoformat()
 
-ARTS_ZH = A1.ART + A2.ART + A3.ART + A4.ART + A5.ART + _MA + _MA3 + _MA4
+_MP5, _MA5 = K10.build(int(os.environ.get("K10_ARTICLES", "10000")))
+ARTS_ZH = A1.ART + A2.ART + A3.ART + A4.ART + A5.ART + _MA + _MA3 + _MA4 + _MA5
 ARTS_EN = AE.ART + AE2.ART
 PRODUCTS = PP.PRODUCTS + PP2.PRODUCTS + _MP + _MP3 + _MP4
 
@@ -847,7 +850,7 @@ def build_sitemap():
         idx.append(f"<sitemap><loc>{T.SITE}/sitemap-{i}.xml</loc><lastmod>{TODAY}</lastmod></sitemap>")
     idx.append("</sitemapindex>")
     write("sitemap.xml", "\n".join(idx))
-    write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {T.SITE}/sitemap.xml\n")
+    write("robots.txt", ROBOTS_INLINE % T.SITE)
     return urls
 
 
