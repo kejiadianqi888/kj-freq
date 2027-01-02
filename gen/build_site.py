@@ -44,6 +44,8 @@ def main():
         run("postopt.py")
     if os.path.isfile(os.path.join(GEN, "perf_inline.py")):
         run("perf_inline.py")
+    if os.path.isfile(os.path.join(GEN, "k10_seo.py")):
+        run("k10_seo.py")
     if os.path.isfile(os.path.join(GEN, "html_min.py")):
         run("html_min.py")
     n = sum(len(f) for _, _, f in os.walk(OUT))
